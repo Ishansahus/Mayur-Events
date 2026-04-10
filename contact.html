@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — Mayur Events</title>
+    <link rel="icon" type="image/png" href="images/logos/new.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="contact-page">
+
+    <header class="site-header">
+        <div class="container navbar">
+            <a href="index.html" class="logo" aria-label="Mayur Events home">
+                <img class="logo-img" src="images/logos/new.png" alt="Mayur Events">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="packages.html">Packages</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a class="active" href="contact.html">Contact</a></li>
+            </ul>
+            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+        <div class="mobile-nav-backdrop"></div>
+        <div class="mobile-nav-panel">
+            <button class="mobile-nav-close" aria-label="Close navigation">&times;</button>
+            <ul class="mobile-nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="packages.html">Packages</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a class="active" href="contact.html">Contact</a></li>
+            </ul>
+            <a class="mobile-nav-cta" href="contact.html">Book Consultation</a>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <div class="container">
+            <h1>Contact Us</h1>
+            <p>Tell us your event date and vision. We will handle the rest.</p>
+        </div>
+    </section>
+
+    <main>
+        <section>
+            <div class="container contact-grid">
+                <div class="contact-box reveal">
+                    <div class="section-head">
+                        <h2>Let's Plan Together</h2>
+                    </div>
+                    <p><strong>Email:</strong> mayurevent@gmail.com</p>
+                    <p><strong>Phone:</strong> +91 7017000659</p>
+                    <p><strong>Office:</strong> Agra Sec-3, Central Park Rd</p>
+                    <p><strong>Hours:</strong> Monday to Saturday, 10:00 AM – 7:00 PM</p>
+                    <p class="social-line">
+                        <strong>Instagram:</strong>
+                        <a class="social-link" href="https://www.instagram.com/mayur.events" target="_blank" rel="noopener noreferrer" aria-label="Visit Mayur Events on Instagram">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5a4.25 4.25 0 0 0 4.25 4.25h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5a4.25 4.25 0 0 0-4.25-4.25h-8.5Zm8.88 1.75a1.12 1.12 0 1 1 0 2.24 1.12 1.12 0 0 1 0-2.24ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+                            </svg>
+                            <span>@mayur.events</span>
+                        </a>
+                    </p>
+                    <a class="btn btn-primary" href="https://wa.me/7017000659" target="_blank" rel="noopener" style="margin-top: 12px;">Chat on WhatsApp</a>
+                </div>
+
+                <form class="contact-form reveal reveal-delay-2">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                    <input type="email" name="email" placeholder="Email Address" required>
+                    <input type="tel" name="phone" placeholder="Phone Number" required>
+                    <select name="eventType" required>
+                        <option value="">Select Event Type</option>
+                        <option value="wedding">Wedding</option>
+                        <option value="corporate">Corporate Event</option>
+                        <option value="birthday">Birthday / Anniversary</option>
+                        <option value="destination">Destination Event</option>
+                    </select>
+                    <input type="text" name="city" placeholder="Event City" required>
+                    <textarea name="details" placeholder="Share date, venue preference, guest count, and your vision..." required></textarea>
+                    <button class="btn btn-primary" type="submit">Send Inquiry</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>&copy; 2026 Mayur Events. All rights reserved.</p>
+            <div class="helper-links">
+                <a href="services.html">Services</a>
+                <a href="packages.html">Packages</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="about.html">About Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jotfor.ms/agent/embedjs/019d43777047766ea4af6876ee64d675ecdc/embed.js" defer></script>
+</body>
+</html>
