@@ -3,15 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home — Mayur Events</title>
-    <meta name="description" content="Mayur Events — Premier event management specializing in luxury weddings, corporate events, and destination celebrations.">
+    <title>Mayur Events — Luxury Wedding & Event Management | Agra</title>
+    <meta name="description" content="Mayur Events — Premier luxury wedding &amp; event management in Agra. Specializing in Indian weddings, Haldi, Mehendi, Sangeet, corporate events &amp; destination celebrations. 14+ years, 500+ events.">
+    <meta name="keywords" content="wedding planner Agra, event management Agra, luxury wedding India, Haldi ceremony decoration, Mehendi decoration, Sangeet planning, corporate events Agra, destination wedding planner">
     <meta name="theme-color" content="#b1832f">
+
+    <!-- Schema: Local Business -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Mayur Events",
+      "url": "https://mayurevent.netlify.app",
+      "telephone": "+917017000659",
+      "email": "mayurevent@gmail.com",
+      "description": "Premier luxury event management specializing in Indian weddings, Haldi, Mehendi, Sangeet, corporate events and destination celebrations in Agra and across India.",
+      "areaServed": "India",
+      "foundingDate": "2010",
+      "priceRange": "₹₹₹",
+      "image": "https://mayurevent.netlify.app/images/hero/frontpage.png"
+    }
+    </script>
+
     <meta property="og:site_name" content="Mayur Events">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Home — Mayur Events">
-    <meta property="og:description" content="Luxury Weddings, Corporate Events & Destination Celebrations.">
+    <meta property="og:title" content="Mayur Events — Luxury Wedding & Event Management in Agra">
+    <meta property="og:description" content="Premier event management in Agra: Indian weddings, Haldi, Mehendi, Sangeet, corporate events &amp; destination celebrations.">
     <meta property="og:url" content="https://mayurevent.netlify.app/">
-    <meta property="og:image" content="https://mayurevent.netlify.app/images/hero/frontpage.png">
+    <meta property="og:image" content="https://mayurevent.netlify.app/images/logos/new.png">
+    <meta property="og:image:width" content="500">
+    <meta property="og:image:height" content="500">
+
     <link rel="icon" type="image/png" href="images/logos/new.png">
     <link rel="apple-touch-icon" href="images/logos/new.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,6 +42,9 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="home-page">
+
+    <!-- Scroll progress bar -->
+    <div id="scroll-progress" aria-hidden="true"></div>
 
     <!-- ── HEADER ── -->
     <header class="site-header">
@@ -59,68 +84,227 @@
         </div>
     </nav>
 
-    <!-- ── HERO ── -->
-    <section class="hero">
-        <div class="hero-content">
-            <p class="eyebrow">Luxury Weddings &nbsp;·&nbsp; Corporate Events &nbsp;·&nbsp; Destination Celebrations</p>
-            <h1>Crafting Grand Celebrations That Feel Personal</h1>
+    <!-- ╔══════════════════════════════════════╗ -->
+    <!-- ║            HERO SECTION              ║ -->
+    <!-- ╚══════════════════════════════════════╝ -->
+    <section class="hero" id="hero-section" aria-label="Hero">
+        <!-- Background layer (parallax via JS) — keeps existing frontpage.png -->
+        <div class="hero-grain"></div>
+
+        <!-- Floating ambient orbs (CSS only — no JS) -->
+        <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+        <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+        <div class="hero-orb hero-orb-3" aria-hidden="true"></div>
+
+        <!-- Bokeh particles -->
+        <div class="hero-particles" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- Hero content — mouse-tilt target -->
+        <div class="hero-content" id="hero-tilt">
+            <p class="eyebrow hero-eyebrow">Luxury Weddings &nbsp;·&nbsp; Corporate Events &nbsp;·&nbsp; Destination Celebrations</p>
+            <!-- Staggered word animation -->
+            <h1 class="hero-title" aria-label="Crafting Grand Celebrations That Feel Personal">
+                <span class="hw">Crafting</span> <span class="hw">Grand</span>
+                <span class="hw">Celebrations</span> <span class="hw hw-accent">That Feel</span>
+                <span class="hw">Personal</span>
+            </h1>
             <p class="hero-sub">From concept to final guest experience, we design unforgettable events with detail, elegance, and flawless execution.</p>
             <div class="cta-row">
-                <a class="btn btn-primary" href="packages.html">View Packages</a>
-                <a class="btn btn-outline" style="border-color:rgba(238,216,177,0.6);color:#f0e8de;" href="https://wa.me/917017000659?text=Hello%2C%20I%20would%20like%20to%20book%20my%20event%20with%20Mayur%20Event.%20I%20am%20looking%20for%20a%20luxury%20and%20premium%20experience.%20Kindly%20assist%20me%20with%20details" target="_blank" rel="noopener noreferrer">Book Consultation</a>
+                <a class="btn btn-primary btn-glow" href="contact.html" id="hero-quote-btn">Request a Quote</a>
+                <a class="btn btn-outline hero-outline-btn" href="https://wa.me/917017000659?text=Hello%2C%20I%20would%20like%20to%20book%20my%20event%20with%20Mayur%20Event.%20I%20am%20looking%20for%20a%20luxury%20and%20premium%20experience.%20Kindly%20assist%20me%20with%20details" target="_blank" rel="noopener noreferrer">Book Consultation</a>
+            </div>
+        </div>
+
+        <!-- Animated stats bar at hero bottom -->
+        <div class="hero-stats" role="region" aria-label="Key statistics">
+            <div class="hero-stat">
+                <strong class="stat-num" data-target="500">0</strong><span>+</span>
+                <p>Events Delivered</p>
+            </div>
+            <div class="hero-stat-sep" aria-hidden="true"></div>
+            <div class="hero-stat">
+                <strong class="stat-num" data-target="14">0</strong><span>+</span>
+                <p>Years Experience</p>
+            </div>
+            <div class="hero-stat-sep" aria-hidden="true"></div>
+            <div class="hero-stat">
+                <strong class="stat-num" data-target="1000">0</strong><span>+</span>
+                <p>Happy Clients</p>
+            </div>
+            <div class="hero-stat-sep" aria-hidden="true"></div>
+            <div class="hero-stat">
+                <strong class="stat-num" data-target="50">0</strong><span>+</span>
+                <p>Cities Served</p>
             </div>
         </div>
     </section>
 
     <main>
 
-        <!-- ── WHY CHOOSE US ── -->
-        <section>
-            <div class="container two-col">
-                <div class="reveal">
-                    <div class="section-head">
-                        <p class="eyebrow" style="color:var(--brand-deep);border-color:var(--brand);margin-bottom:12px;">Why Choose Mayur Events</p>
-                        <h2>Unmatched Luxury &amp; Flawless Execution</h2>
-                        <p>We blend creative storytelling with disciplined logistics so every event feels premium, personal, and remarkably stress-free.</p>
-                    </div>
-                    <ul class="info-list">
-                        <li><strong>End-to-End Planning:</strong> Complete curation from venue and decor to hospitality and guest flow.</li>
-                        <li><strong>Luxury Execution:</strong> Premium themes, bespoke floral art, and production-ready setups.</li>
-                        <li><strong>Experienced Team:</strong> Industry experts handling weddings, brands, and large-scale celebrations seamlessly.</li>
-                        <li><strong>Customization:</strong> Every detail is tailored to your unique vision and budget priorities.</li>
-                        <li><strong>Stress-Free Experience:</strong> We manage the chaos so you can focus on making memories.</li>
-                    </ul>
+        <!-- ╔══════════════════════════════════════╗ -->
+        <!-- ║     EVENT TYPES (NEW — SEO Rich)     ║ -->
+        <!-- ╚══════════════════════════════════════╝ -->
+        <section class="event-types-section" aria-labelledby="event-types-heading">
+            <div class="container">
+                <div class="section-head reveal" style="text-align:center;">
+                    <p class="eyebrow" style="color:var(--brand-deep);border-color:var(--brand);margin-bottom:12px;">Our Specialities</p>
+                    <h2 id="event-types-heading">Every Celebration, Crafted to Perfection</h2>
+                    <p style="margin:0 auto;">From intimate Haldi ceremonies to grand destination weddings — we manage every moment with luxury and precision.</p>
                 </div>
-                <div class="feature-image reveal reveal-delay-2">
-                    <img src="https://images.unsplash.com/photo-1601482441062-b9f13131f33a?q=80&w=1200" alt="Elegant luxury wedding setup by Mayur Events">
+                <div class="event-types-grid">
+
+                    <a href="gallery-wedding.html" class="event-type-card reveal reveal-delay-1">
+                        <div class="etc-photo">
+                            <img src="images/Our specialities/Wedding.jpg" alt="Wedding ceremony setup by Mayur Events" loading="lazy">
+                        </div>
+                        <h3>Wedding</h3>
+                        <p>Grand ceremonies with bespoke decor &amp; flawless execution</p>
+                    </a>
+
+                    <a href="gallery-wedding.html" class="event-type-card reveal reveal-delay-2">
+                        <div class="etc-photo">
+                            <img src="images/Our specialities/Haldi.jpg" alt="Haldi ceremony celebration" loading="lazy">
+                        </div>
+                        <h3>Haldi</h3>
+                        <p>Vibrant, joyful celebrations packed with colour &amp; tradition</p>
+                    </a>
+
+                    <a href="gallery-decor.html" class="event-type-card reveal reveal-delay-3">
+                        <div class="etc-photo">
+                            <img src="images/Our specialities/Mehendi.jpg" alt="Mehendi night decoration" loading="lazy">
+                        </div>
+                        <h3>Mehendi</h3>
+                        <p>Artistic decor &amp; ambiance for the Mehendi ceremony</p>
+                    </a>
+
+                    <a href="gallery-wedding.html" class="event-type-card reveal reveal-delay-4">
+                        <div class="etc-photo">
+                            <img src="images/Our specialities/Sangeet.jpg" alt="Sangeet night with stage and lighting" loading="lazy">
+                        </div>
+                        <h3>Sangeet</h3>
+                        <p>Electric nights with stage, dynamic lighting &amp; live performances</p>
+                    </a>
+
+                    <a href="gallery-reception.html" class="event-type-card reveal reveal-delay-1">
+                        <div class="etc-photo">
+                            <img src="images/Our specialities/Reception.jpg" alt="Glamorous wedding reception setup" loading="lazy">
+                        </div>
+                        <h3>Reception</h3>
+                        <p>Glamorous reception setups with stellar hospitality</p>
+                    </a>
+
+                    <a href="gallery-stage.html" class="event-type-card reveal reveal-delay-2">
+                        <div class="etc-photo">
+                            <img src="images/Our specialities/Engagement.jpg" alt="Beautiful engagement ceremony" loading="lazy">
+                        </div>
+                        <h3>Engagement</h3>
+                        <p>Intimate &amp; beautiful setups that beautifully begin the story</p>
+                    </a>
+
+                    <a href="gallery-corporate.html" class="event-type-card reveal reveal-delay-3">
+                        <div class="etc-photo">
+                            <img src="images/Our specialities/Corporate.jpg" alt="Corporate event managed by Mayur Events" loading="lazy">
+                        </div>
+                        <h3>Corporate</h3>
+                        <p>Conferences, product launches &amp; gala nights for brands</p>
+                    </a>
+
+                    <a href="gallery.html" class="event-type-card reveal reveal-delay-4">
+                        <div class="etc-photo">
+                            <img src="images/Our specialities/Birthday.jpg" alt="Birthday and anniversary party setup" loading="lazy">
+                        </div>
+                        <h3>Birthday / Anniversary</h3>
+                        <p>Personalised milestone parties filled with joy &amp; style</p>
+                    </a>
+
                 </div>
             </div>
         </section>
 
-        <!-- ── OUR PROCESS ── -->
-        <section class="process-section bg-surface">
+        <!-- ╔══════════════════════════════════════╗ -->
+        <!-- ║    WHY CHOOSE US — Icon Cards        ║ -->
+        <!-- ╚══════════════════════════════════════╝ -->
+        <section class="why-section bg-surface" aria-labelledby="why-heading">
+            <div class="container">
+                <div class="section-head reveal" style="text-align:center;">
+                    <p class="eyebrow" style="color:var(--brand-deep);border-color:var(--brand);margin-bottom:12px;">Why Choose Mayur Events</p>
+                    <h2 id="why-heading">Unmatched Luxury &amp; Flawless Execution</h2>
+                    <p style="margin:0 auto;">We blend creative storytelling with disciplined logistics so every event feels premium, personal, and remarkably stress-free.</p>
+                </div>
+                <div class="why-grid">
+                    <div class="why-card reveal reveal-delay-1">
+                        <div class="why-icon">
+                            <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 4L8 14v22h24V14L20 4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="14" y="24" width="12" height="12" rx="1" stroke="currentColor" stroke-width="1.8"/></svg>
+                        </div>
+                        <h3>End-to-End Planning</h3>
+                        <p>Complete curation from venue and decor to hospitality and guest flow — nothing left to chance.</p>
+                    </div>
+                    <div class="why-card reveal reveal-delay-2">
+                        <div class="why-icon">
+                            <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 6l3.09 9.5H34l-8.73 6.34 3.33 10.25L20 26.1l-8.6 6 3.33-10.25L6 15.5h10.91L20 6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                        </div>
+                        <h3>Luxury Execution</h3>
+                        <p>Premium themes, bespoke floral art, and production-ready setups that create true grandeur.</p>
+                    </div>
+                    <div class="why-card reveal reveal-delay-3">
+                        <div class="why-icon">
+                            <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="7" stroke="currentColor" stroke-width="1.8"/><circle cx="28" cy="20" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M4 34c0-5.523 4.477-10 10-10M20 34c0-3.866 3.134-7 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        </div>
+                        <h3>Experienced Team</h3>
+                        <p>Industry experts handling weddings, brands, and large-scale celebrations for 14+ years.</p>
+                    </div>
+                    <div class="why-card reveal reveal-delay-4">
+                        <div class="why-icon">
+                            <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 6C12 6 6 12 6 20s6 14 14 14 14-6 14-14S28 6 20 6z" stroke="currentColor" stroke-width="1.8"/><path d="M14 20l4 4 8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <h3>Full Customization</h3>
+                        <p>Every detail tailored to your vision, cultural traditions, and budget priorities.</p>
+                    </div>
+                    <div class="why-card reveal reveal-delay-2">
+                        <div class="why-icon">
+                            <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 6l2.47 7.6H32l-7.24 5.26 2.76 8.5L20 22.5l-7.52 4.86 2.76-8.5L8 13.6h9.53L20 6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                        </div>
+                        <h3>Stress-Free Experience</h3>
+                        <p>We manage every detail so you can focus on making memories, not fixing problems.</p>
+                    </div>
+                    <div class="why-card reveal reveal-delay-3">
+                        <div class="why-icon">
+                            <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="6" y="10" width="28" height="22" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M13 10V8a7 7 0 0114 0v2" stroke="currentColor" stroke-width="1.8"/><circle cx="20" cy="21" r="3" stroke="currentColor" stroke-width="1.8"/></svg>
+                        </div>
+                        <h3>Transparent Pricing</h3>
+                        <p>No hidden fees. Clear package breakdowns with flexible customization at every level.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── OUR PROCESS (Timeline upgrade) ── -->
+        <section class="process-section">
             <div class="container">
                 <div class="section-head reveal" style="text-align: center;">
                     <h2>Our Process</h2>
                     <p style="margin: 0 auto;">A seamless journey from our first meeting to your final celebration.</p>
                 </div>
                 <div class="process-grid">
-                    <article class="process-card reveal reveal-delay-1">
+                    <article class="process-card reveal-scale reveal-delay-1">
                         <div class="process-icon">1</div>
                         <h3>Consultation</h3>
                         <p>We listen to your vision, explore ideas, and understand your priorities and budget.</p>
                     </article>
-                    <article class="process-card reveal reveal-delay-2">
+                    <article class="process-card reveal-scale reveal-delay-2">
                         <div class="process-icon">2</div>
                         <h3>Planning &amp; Design</h3>
                         <p>We create detailed blueprints, secure vendors, and design the bespoke thematic flow.</p>
                     </article>
-                    <article class="process-card reveal reveal-delay-3">
+                    <article class="process-card reveal-scale reveal-delay-3">
                         <div class="process-icon">3</div>
                         <h3>Execution</h3>
                         <p>Our experienced production team handles logistics, decor, and setup flawlessly.</p>
                     </article>
-                    <article class="process-card reveal reveal-delay-4">
+                    <article class="process-card reveal-scale reveal-delay-4">
                         <div class="process-icon">4</div>
                         <h3>Celebration</h3>
                         <p>A completely stress-free, luxurious experience for you and your guests to enjoy.</p>
@@ -129,57 +313,81 @@
             </div>
         </section>
 
-        <!-- ── SERVICES CARDS ── -->
-        <section>
+        <!-- ╔══════════════════════════════════════╗ -->
+        <!-- ║    SERVICE CARDS — Icon Upgrade      ║ -->
+        <!-- ╚══════════════════════════════════════╝ -->
+        <section class="services-section bg-surface" aria-labelledby="services-heading">
             <div class="container">
-                <div class="section-head reveal">
-                    <h2>What We Do Best</h2>
-                    <p>Our most requested services for modern, traditional, and destination celebrations.</p>
+                <div class="section-head reveal" style="text-align:center;">
+                    <h2 id="services-heading">What We Do Best</h2>
+                    <p style="margin:0 auto;">Our most requested services for modern, traditional, and destination celebrations.</p>
                 </div>
-                <div class="cards">
-                    <article class="card reveal reveal-delay-1">
+                <div class="service-cards-grid">
+                    <article class="service-card reveal reveal-delay-1">
+                        <div class="sc-icon">
+                            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 8C24 8 12 16 12 26a12 12 0 0024 0C36 16 24 8 24 8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M18 40h12M24 34v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        </div>
                         <span class="badge">Signature</span>
                         <h3>Wedding Planning</h3>
                         <p>Complete wedding curation from ideation and guest flow planning to flawless on-ground execution.</p>
+                        <a href="services.html" class="sc-link" aria-label="Explore Wedding Planning">Explore →</a>
                     </article>
-                    <article class="card reveal reveal-delay-2">
+                    <article class="service-card reveal reveal-delay-2">
+                        <div class="sc-icon">
+                            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M12 38S8 26 20 18c4-2.67 8-4 12-4M36 38s4-10-8-18c-4-2.67-8-4-12-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="22" r="5" stroke="currentColor" stroke-width="2"/></svg>
+                        </div>
                         <span class="badge">Popular</span>
                         <h3>Theme Decor</h3>
                         <p>Custom stage design, floral art, lighting, and experiential styling tailored to your event mood.</p>
+                        <a href="services.html" class="sc-link" aria-label="Explore Theme Decor">Explore →</a>
                     </article>
-                    <article class="card reveal reveal-delay-3">
+                    <article class="service-card reveal reveal-delay-3">
+                        <div class="sc-icon">
+                            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="26" r="9" stroke="currentColor" stroke-width="2"/><path d="M24 17v-7M20 12l4-4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 26h-4M36 26h-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg>
+                        </div>
                         <span class="badge">Premium</span>
                         <h3>Artist Management</h3>
                         <p>Live bands, celebrity anchors, DJs, and performers coordinated with production-ready setups.</p>
+                        <a href="services.html" class="sc-link" aria-label="Explore Artist Management">Explore →</a>
                     </article>
-                    <article class="card reveal reveal-delay-4">
+                    <article class="service-card reveal reveal-delay-4">
+                        <div class="sc-icon">
+                            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="8" y="14" width="32" height="24" rx="3" stroke="currentColor" stroke-width="2"/><path d="M16 14V10a8 8 0 0116 0v4" stroke="currentColor" stroke-width="2"/><path d="M18 28h12M18 34h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".6"/></svg>
+                        </div>
                         <span class="badge">Corporate</span>
                         <h3>Brand Events</h3>
                         <p>Conferences, annual meets, launches, and gala nights designed for impact and professionalism.</p>
+                        <a href="services.html" class="sc-link" aria-label="Explore Brand Events">Explore →</a>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- ── FEATURED EVENTS PREVIEW ── -->
-        <section class="featured-events-section">
+        <!-- ╔══════════════════════════════════════╗ -->
+        <!-- ║  PORTFOLIO — Overlay Caption Hover   ║ -->
+        <!-- ╚══════════════════════════════════════╝ -->
+        <section class="featured-events-section" aria-labelledby="portfolio-heading">
             <div class="container">
                 <div class="section-head reveal" style="text-align: center;">
-                    <h2>Portfolio Preview</h2>
+                    <h2 id="portfolio-heading">Portfolio Preview</h2>
                     <p style="margin: 0 auto;">Glimpses of our curated luxury celebrations and stunning Indian weddings.</p>
                 </div>
                 <div class="portfolio-grid">
-                    <div class="portfolio-item reveal reveal-delay-1">
-                        <img src="https://images.unsplash.com/photo-1605553426886-c0a99033fda0?q=80&w=1200" alt="Luxury Indian Wedding Mandap">
+                    <div class="portfolio-item reveal-scale reveal-delay-1">
+                        <img src="https://images.unsplash.com/photo-1605553426886-c0a99033fda0?q=80&w=1200" alt="Luxury Indian Wedding Mandap by Mayur Events" loading="lazy">
+                        <div class="portfolio-overlay"><span>Wedding Ceremony</span></div>
                     </div>
-                    <div class="portfolio-item portfolio-wide reveal reveal-delay-2">
-                        <img src="https://images.unsplash.com/photo-1635919254233-38ea27301900?q=80&w=1200" alt="Elegant Indian Ceremony">
+                    <div class="portfolio-item portfolio-wide reveal-scale reveal-delay-2">
+                        <img src="https://images.unsplash.com/photo-1635919254233-38ea27301900?q=80&w=1200" alt="Elegant Indian Wedding Setup by Mayur Events" loading="lazy">
+                        <div class="portfolio-overlay"><span>Grand Reception</span></div>
                     </div>
-                    <div class="portfolio-item portfolio-tall reveal reveal-delay-3">
-                        <img src="https://images.unsplash.com/photo-1621801306185-8c0ccf9c8eb8?q=80&w=1200" alt="Mehendi Ritual Hands">
+                    <div class="portfolio-item portfolio-tall reveal-scale reveal-delay-3">
+                        <img src="https://images.unsplash.com/photo-1621801306185-8c0ccf9c8eb8?q=80&w=1200" alt="Mehendi Ritual Decoration" loading="lazy">
+                        <div class="portfolio-overlay"><span>Mehendi Evening</span></div>
                     </div>
-                    <div class="portfolio-item reveal reveal-delay-4">
-                        <img src="https://images.unsplash.com/photo-1542042161784-26ab9e041e89?q=80&w=1200" alt="Couple Bonding">
+                    <div class="portfolio-item reveal-scale reveal-delay-4">
+                        <img src="https://images.unsplash.com/photo-1542042161784-26ab9e041e89?q=80&w=1200" alt="Wedding Couple Celebration" loading="lazy">
+                        <div class="portfolio-overlay"><span>Couple Moments</span></div>
                     </div>
                 </div>
                 <div style="text-align:center; margin-top:40px;" class="reveal">
@@ -188,12 +396,14 @@
             </div>
         </section>
 
-        <!-- ── PACKAGES PREVIEW ── -->
-        <section class="packages-preview-section bg-surface">
+        <!-- ╔══════════════════════════════════════╗ -->
+        <!-- ║    PACKAGES — With Popular Ribbon    ║ -->
+        <!-- ╚══════════════════════════════════════╝ -->
+        <section class="packages-preview-section bg-surface" aria-labelledby="packages-heading">
             <div class="container">
-                <div class="section-head reveal">
-                    <h2>Our Standard Packages</h2>
-                    <p>Curated plans optimized for every distinct scale of celebration. Every detail is customizable to your unique vision.</p>
+                <div class="section-head reveal" style="text-align:center;">
+                    <h2 id="packages-heading">Our Standard Packages</h2>
+                    <p style="margin:0 auto;">Curated plans optimized for every distinct scale of celebration. Every detail is customizable to your unique vision.</p>
                 </div>
                 <div class="packages-grid">
                     <article class="package reveal reveal-delay-1">
@@ -207,8 +417,10 @@
                             <li>Sangeet</li>
                             <li>Wedding</li>
                         </ul>
+                        <a href="https://wa.me/917017000659?text=I%20am%20interested%20in%20the%20Silver%20Plan" class="btn btn-outline pkg-cta" target="_blank" rel="noopener">Get Quote</a>
                     </article>
                     <article class="package featured reveal reveal-delay-2">
+                        <div class="pkg-ribbon">Most Popular</div>
                         <span class="badge" style="background:#fde8c4;color:#7d4e0e;">Package 2</span>
                         <h3>Gold Plan</h3>
                         <p class="price">₹ 6,00,000 +</p>
@@ -219,6 +431,7 @@
                             <li>Baraat</li>
                             <li>Anchor</li>
                         </ul>
+                        <a href="https://wa.me/917017000659?text=I%20am%20interested%20in%20the%20Gold%20Plan" class="btn btn-primary pkg-cta" target="_blank" rel="noopener">Get Quote</a>
                     </article>
                     <article class="package reveal reveal-delay-3">
                         <span class="badge" style="background:#e8ece7;color:#2f5d3a;">Package 3</span>
@@ -231,6 +444,7 @@
                             <li>Artist &amp; Anchor</li>
                             <li>Hospitality &amp; Bar Counter</li>
                         </ul>
+                        <a href="https://wa.me/917017000659?text=I%20am%20interested%20in%20the%20Platinum%20Plan" class="btn btn-outline pkg-cta" target="_blank" rel="noopener">Get Quote</a>
                     </article>
                 </div>
                 <div style="text-align:center; margin-top:40px;" class="reveal">
@@ -239,34 +453,83 @@
             </div>
         </section>
 
-        <!-- ── TESTIMONIALS ── -->
-        <section class="client-love-section">
+        <!-- ╔══════════════════════════════════════╗ -->
+        <!-- ║   TESTIMONIALS — Auto Carousel       ║ -->
+        <!-- ╚══════════════════════════════════════╝ -->
+        <section class="testimonials-section" aria-labelledby="testi-heading">
             <div class="container">
                 <div class="section-head reveal" style="text-align: center;">
                     <p class="eyebrow" style="color:var(--brand-deep);border-color:var(--brand);margin-bottom:12px;">Client Love</p>
-                    <h2>Trusted By Families &amp; Brands</h2>
+                    <h2 id="testi-heading">Trusted By Families &amp; Brands</h2>
                 </div>
-                <div class="testimonials-grid">
-                    <div class="testimonial-card reveal reveal-delay-1">
-                        <p class="client-love-quote">"Mayur Events handled our wedding beautifully. The decor, guest coordination, and overall flow were smooth from start to finish."</p>
-                        <div class="client-love-meta">
-                            <h3>Priya &amp; Nitin</h3>
-                            <p>Wedding Clients</p>
+                <div class="testi-carousel reveal" id="testiCarousel">
+                    <div class="testi-track" id="testiTrack">
+
+                        <div class="testi-slide">
+                            <blockquote class="testimonial-card">
+                                <div class="testi-stars" aria-label="5 stars">★★★★★</div>
+                                <p class="client-love-quote">"Mayur Events handled our wedding beautifully. The decor, guest coordination, and overall flow were smooth from start to finish. We couldn't have asked for more."</p>
+                                <footer class="client-love-meta">
+                                    <h3>Priya &amp; Nitin</h3>
+                                    <p>Wedding Clients · Agra</p>
+                                </footer>
+                            </blockquote>
                         </div>
+
+                        <div class="testi-slide">
+                            <blockquote class="testimonial-card">
+                                <div class="testi-stars" aria-label="5 stars">★★★★★</div>
+                                <p class="client-love-quote">"They turned our Sangeet night into a full celebration. The lighting, music setup, and stage energy were exactly what we imagined. Exceptional from start to finish!"</p>
+                                <footer class="client-love-meta">
+                                    <h3>Rhea &amp; Kunal</h3>
+                                    <p>Sangeet Celebration · Delhi</p>
+                                </footer>
+                            </blockquote>
+                        </div>
+
+                        <div class="testi-slide">
+                            <blockquote class="testimonial-card">
+                                <div class="testi-stars" aria-label="5 stars">★★★★★</div>
+                                <p class="client-love-quote">"Their team managed our corporate launch perfectly. Absolute professionals. They truly know how to deliver a luxury experience that impresses every guest and partner."</p>
+                                <footer class="client-love-meta">
+                                    <h3>Rahul Sharma</h3>
+                                    <p>Corporate Client · Noida</p>
+                                </footer>
+                            </blockquote>
+                        </div>
+
+                        <div class="testi-slide">
+                            <blockquote class="testimonial-card">
+                                <div class="testi-stars" aria-label="5 stars">★★★★★</div>
+                                <p class="client-love-quote">"Every detail of my sister's destination wedding was planned flawlessly. Stress-free and absolutely grand! Mayur Events exceeded every single expectation."</p>
+                                <footer class="client-love-meta">
+                                    <h3>Ananya Gupta</h3>
+                                    <p>Destination Wedding · Jaipur</p>
+                                </footer>
+                            </blockquote>
+                        </div>
+
+                        <div class="testi-slide">
+                            <blockquote class="testimonial-card">
+                                <div class="testi-stars" aria-label="5 stars">★★★★★</div>
+                                <p class="client-love-quote">"Our engagement ceremony was a dream come true. Mayur Events took care of every detail — from floral arrangements to catering coordination. Simply wonderful."</p>
+                                <footer class="client-love-meta">
+                                    <h3>Aarav &amp; Meera</h3>
+                                    <p>Engagement Clients · Lucknow</p>
+                                </footer>
+                            </blockquote>
+                        </div>
+
                     </div>
-                    <div class="testimonial-card reveal reveal-delay-2">
-                        <p class="client-love-quote">"Their team managed our corporate launch perfectly. Absolute professionals. They truly know how to deliver a luxury experience."</p>
-                        <div class="client-love-meta">
-                            <h3>Rahul Sharma</h3>
-                            <p>Corporate Client</p>
-                        </div>
-                    </div>
-                    <div class="testimonial-card reveal reveal-delay-3">
-                        <p class="client-love-quote">"Every detail of my sister's destination wedding was planned flawlessly. Stress-free and absolutely grand!"</p>
-                        <div class="client-love-meta">
-                            <h3>Ananya Gupta</h3>
-                            <p>Destination Wedding</p>
-                        </div>
+                    <!-- Carousel controls -->
+                    <div class="testi-controls" role="group" aria-label="Testimonial navigation">
+                        <button class="testi-nav" id="testiPrev" aria-label="Previous testimonial">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        </button>
+                        <div class="testi-dots" id="testiDots"></div>
+                        <button class="testi-nav" id="testiNext" aria-label="Next testimonial">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -325,18 +588,18 @@
                     <h2>Let's plan an event your guests will talk about for years.</h2>
                     <p class="home-contact-intro">Share your event type, date, and city. We'll help you explore ideas, discuss budget priorities, and recommend the right planning approach.</p>
                     <div class="home-contact-cards">
-                        <div class="home-contact-card">
+                        <a href="tel:+917017000659" class="home-contact-card">
                             <span>Call</span>
                             <strong>+91 7017000659</strong>
-                        </div>
-                        <div class="home-contact-card">
+                        </a>
+                        <a href="mailto:mayurevent@gmail.com" class="home-contact-card">
                             <span>Email</span>
                             <strong>mayurevent@gmail.com</strong>
-                        </div>
-                        <div class="home-contact-card">
+                        </a>
+                        <a href="https://wa.me/917017000659" target="_blank" rel="noopener" class="home-contact-card">
                             <span>WhatsApp</span>
                             <strong>Chat with our team</strong>
-                        </div>
+                        </a>
                     </div>
                 </div>
                 <form class="contact-form home-contact-form reveal reveal-delay-2">
@@ -353,6 +616,9 @@
                         <select name="eventType" required>
                             <option value="">Select event type</option>
                             <option value="Wedding">Wedding</option>
+                            <option value="Haldi">Haldi Ceremony</option>
+                            <option value="Mehendi">Mehendi Night</option>
+                            <option value="Sangeet">Sangeet Night</option>
                             <option value="Corporate Event">Corporate Event</option>
                             <option value="Birthday / Anniversary">Birthday / Anniversary</option>
                             <option value="Destination Event">Destination Event</option>
@@ -400,6 +666,15 @@
                     </article>
                     <article class="faq-item">
                         <button type="button" class="faq-question" data-faq-trigger aria-expanded="false">
+                            <span>Do you handle Haldi, Mehendi, and Sangeet ceremonies?</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-answer" data-faq-answer hidden>
+                            <p>Yes! We specialize in all Indian wedding functions — Haldi, Mehendi, Sangeet, Baraat, Wedding, and Reception — as complete packages or individual events.</p>
+                        </div>
+                    </article>
+                    <article class="faq-item">
+                        <button type="button" class="faq-question" data-faq-trigger aria-expanded="false">
                             <span>Do you plan destination weddings outside our city?</span>
                             <span class="faq-icon" aria-hidden="true">+</span>
                         </button>
@@ -422,14 +697,18 @@
 
     </main>
 
-        <!-- ── CALL TO ACTION BANNER ── -->
-        <section class="cta-banner-section reveal">
-            <div class="container cta-banner">
-                <h2>Let’s Create Your Dream Event</h2>
-                <p>Ready to plan an unforgettable luxury experience?</p>
-                <a href="https://wa.me/917017000659?text=Hello%2C%20I%20would%20like%20to%20book%20my%20event%20with%20Mayur%20Event.%20I%20am%20looking%20for%20a%20luxury%20and%20premium%20experience.%20Kindly%20assist%20me%20with%20details" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Book Consultation</a>
-            </div>
-        </section>
+    <!-- ╔══════════════════════════════════════╗ -->
+    <!-- ║   CTA BANNER — Light Sweep Effect   ║ -->
+    <!-- ╚══════════════════════════════════════╝ -->
+    <section class="cta-banner-section reveal" aria-labelledby="cta-heading">
+        <div class="container cta-banner">
+            <div class="cta-light-sweep" aria-hidden="true"></div>
+            <p class="eyebrow" style="color:#eed8b1;border-color:rgba(238,216,177,0.3);margin-bottom:20px;">Begin Your Journey</p>
+            <h2 id="cta-heading">Let's Create Your Dream Event</h2>
+            <p>Ready to plan an unforgettable luxury experience? Let's talk.</p>
+            <a href="https://wa.me/917017000659?text=Hello%2C%20I%20would%20like%20to%20book%20my%20event%20with%20Mayur%20Event.%20I%20am%20looking%20for%20a%20luxury%20and%20premium%20experience.%20Kindly%20assist%20me%20with%20details" class="btn btn-primary btn-glow" target="_blank" rel="noopener noreferrer">Book Consultation on WhatsApp</a>
+        </div>
+    </section>
 
     <footer class="site-footer">
         <div class="container footer-inner">

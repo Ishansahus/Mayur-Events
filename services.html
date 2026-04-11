@@ -3,17 +3,446 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Services — Mayur Events</title>
+    <title>Our Services — Mayur Events | Luxury Wedding & Event Planning</title>
+    <meta name="description" content="Explore Mayur Events' full suite of services — Wedding Planning, Destination Weddings, Decor & Styling, Catering, Artist Management, and Corporate Events. Premium event planning in Agra.">
+    <meta name="keywords" content="wedding planning Agra, destination wedding, event decor, catering coordination, artist management, corporate events Agra, Mayur Events services">
+    <meta property="og:site_name" content="Mayur Events">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Our Services — Mayur Events | Luxury Wedding & Event Planning">
+    <meta property="og:description" content="Explore Mayur Events' full suite of services — Wedding Planning, Destination Weddings, Decor & Styling, Catering, Artist Management, and Corporate Events. Premium event planning in Agra.">
+    <meta property="og:url" content="https://mayurevent.netlify.app/services.html">
+    <meta property="og:image" content="https://mayurevent.netlify.app/images/logos/new.png">
+    <meta property="og:image:width" content="500">
+    <meta property="og:image:height" content="500">
+
+    <!-- Schema: Service page -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "Event Management",
+      "provider": { "@type": "LocalBusiness", "name": "Mayur Events" },
+      "areaServed": "India",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Event Services",
+        "itemListElement": [
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Wedding Planning"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Destination Wedding Setup"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Decor & Styling"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Catering Coordination"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Artist & Entertainment"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Corporate Event Management"}}
+        ]
+      }
+    }
+    </script>
+
     <link rel="icon" type="image/png" href="images/logos/new.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <!-- Services page–specific styles (scoped, won't affect other pages) -->
+    <style>
+
+/* ═══════════════════════════════════════════
+   SERVICES PAGE — PAGE HERO OVERRIDE
+   Keep page-hero base, enhance for services
+   ═══════════════════════════════════════════ */
+
+/* Animated underline for the section title */
+.services-title-wrap {
+    display: inline-block;
+    position: relative;
+    margin-bottom: 12px;
+}
+.services-title-wrap::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--brand), #eed8b1, var(--brand), transparent);
+    border-radius: 2px;
+    transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+}
+.services-title-wrap.underline-visible::after { width: 80%; }
+
+/* Intro text */
+.services-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+    color: var(--muted);
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 64px;
+    font-style: italic;
+    line-height: 1.85;
+}
+
+/* ═══════════════════════════════════════════
+   SERVICE CARDS GRID
+   ═══════════════════════════════════════════ */
+.svc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-bottom: 80px;
+}
+
+/* ── Individual Service Card ── */
+.svc-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 40px 32px 36px;
+    position: relative;
+    overflow: hidden;
+    /* Perspective for 3D tilt effect */
+    transform-style: preserve-3d;
+    cursor: default;
+    transition: transform 0.18s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    box-shadow: 0 8px 24px rgba(40, 29, 15, 0.06);
+}
+
+/* Gradient shimmer border that appears on hover */
+.svc-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+    padding: 1.5px;
+    background: linear-gradient(135deg, var(--brand), #eed8b1, var(--brand-deep), #eed8b1, var(--brand));
+    background-size: 300% 300%;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    animation: gradientShift 4s ease infinite;
+    pointer-events: none;
+}
+.svc-card:hover::before { opacity: 1; }
+
+@keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Gold top-bar that slides in on hover */
+.svc-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--brand), #eed8b1, var(--brand));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: 22px 22px 0 0;
+}
+.svc-card:hover::after { transform: scaleX(1); }
+
+/* Hover lift + glow */
+.svc-card:hover {
+    transform: translateY(-10px) scale(1.015);
+    box-shadow: 0 28px 60px rgba(40, 29, 15, 0.15),
+                0 0 0 1px rgba(177, 131, 47, 0.15);
+    border-color: rgba(177, 131, 47, 0.3);
+}
+
+/* Subtle radial glow behind icon on hover */
+.svc-card-glow {
+    position: absolute;
+    top: 0; left: 0;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(177,131,47,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    transform: translate(-30%, -30%);
+}
+.svc-card:hover .svc-card-glow { opacity: 1; }
+
+/* ── Icon container ── */
+.svc-icon {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, rgba(177,131,47,0.12), rgba(201,152,61,0.06));
+    border: 1px solid rgba(177, 131, 47, 0.22);
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                background 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+.svc-card:hover .svc-icon {
+    transform: scale(1.12) rotate(-4deg);
+    background: linear-gradient(135deg, rgba(177,131,47,0.2), rgba(201,152,61,0.12));
+}
+.svc-icon svg {
+    width: 30px;
+    height: 30px;
+    color: var(--brand);
+    transition: transform 0.35s ease;
+}
+.svc-card:hover .svc-icon svg { transform: scale(1.08); }
+
+/* ── Card number badge ── */
+.svc-number {
+    position: absolute;
+    top: 22px;
+    right: 26px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: rgba(177, 131, 47, 0.4);
+    transition: color 0.3s ease;
+}
+.svc-card:hover .svc-number { color: var(--brand); }
+
+/* ── Card heading ── */
+.svc-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1rem, 1.6vw, 1.18rem);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    margin-bottom: 14px;
+    line-height: 1.3;
+    position: relative;
+    z-index: 1;
+}
+
+/* ── Card description ── */
+.svc-card p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    line-height: 1.75;
+    color: var(--muted);
+    position: relative;
+    z-index: 1;
+}
+
+/* ── "Learn more" micro-link ── */
+.svc-card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 22px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--brand);
+    text-decoration: none;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+    transition: gap 0.25s ease, color 0.2s ease;
+}
+.svc-card:hover .svc-card-cta { gap: 10px; }
+.svc-card-cta svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.25s ease;
+}
+.svc-card:hover .svc-card-cta svg { transform: translateX(4px); }
+
+/* ═══════════════════════════════════════════
+   PROCESS STRIP — "How We Work" (new)
+   ═══════════════════════════════════════════ */
+.svc-process-strip {
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 72px 0;
+    margin-bottom: 0;
+}
+.svc-process-inner {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+}
+/* Connecting line */
+.svc-process-inner::before {
+    content: '';
+    position: absolute;
+    top: 36px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--brand), #eed8b1, var(--brand), transparent);
+    z-index: 0;
+}
+.svc-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+}
+.svc-step-num {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--brand), #c9983d);
+    color: #fff;
+    font-family: 'Cinzel', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(177, 131, 47, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.svc-step:hover .svc-step-num {
+    transform: translateY(-4px) scale(1.06);
+    box-shadow: 0 16px 36px rgba(177, 131, 47, 0.35);
+}
+.svc-step h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    margin-bottom: 8px;
+}
+.svc-step p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.02rem;
+    color: var(--muted);
+    line-height: 1.65;
+}
+
+/* ═══════════════════════════════════════════
+   CTA BANNER — Premium upgrade
+   ═══════════════════════════════════════════ */
+.svc-cta-section {
+    padding: 96px 0;
+    position: relative;
+    overflow: hidden;
+}
+.svc-cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 50%, rgba(177,131,47,0.06) 0%, transparent 65%);
+    pointer-events: none;
+}
+.svc-cta-inner {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto;
+    position: relative;
+}
+.svc-cta-kicker {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--brand);
+    margin-bottom: 20px;
+    position: relative;
+}
+.svc-cta-kicker::before,
+.svc-cta-kicker::after {
+    content: '✦';
+    font-size: 0.55rem;
+    color: var(--brand);
+    margin: 0 10px;
+    opacity: 0.6;
+    vertical-align: middle;
+}
+.svc-cta-inner h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+.svc-cta-inner > p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+.svc-cta-btns {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+/* Decorative ornament line */
+.svc-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 60px;
+}
+.svc-ornament-line {
+    height: 1px;
+    width: 80px;
+    background: linear-gradient(90deg, transparent, var(--brand));
+}
+.svc-ornament-line.right { background: linear-gradient(90deg, var(--brand), transparent); }
+.svc-ornament-gem {
+    font-size: 0.9rem;
+    color: var(--brand);
+    opacity: 0.7;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+@media (max-width: 1024px) {
+    .svc-grid { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .svc-process-inner { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+    .svc-process-inner::before { display: none; }
+}
+@media (max-width: 640px) {
+    .svc-grid { grid-template-columns: 1fr; gap: 18px; }
+    .svc-process-inner { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+    .svc-card { padding: 32px 24px 28px; }
+    .svc-cta-btns { flex-direction: column; align-items: stretch; }
+    .svc-cta-btns .btn { text-align: center; }
+    .svc-cta-section { padding: 64px 0; }
+}
+@media (max-width: 420px) {
+    .svc-process-inner { grid-template-columns: 1fr; }
+}
+
+    </style>
 </head>
 <body>
 
+    <!-- ── HEADER ── -->
     <header class="site-header">
         <div class="container navbar">
+            <a class="header-consult-btn" href="https://wa.me/917017000659?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer">Book Consultation</a>
             <a href="index.html" class="logo" aria-label="Mayur Events home">
                 <img class="logo-img" src="images/logos/new.png" alt="Mayur Events">
             </a>
@@ -31,6 +460,7 @@
         </div>
     </header>
 
+    <!-- ── MOBILE NAV ── -->
     <nav class="mobile-nav" aria-label="Mobile navigation">
         <div class="mobile-nav-backdrop"></div>
         <div class="mobile-nav-panel">
@@ -43,60 +473,232 @@
                 <li><a href="about.html">About Us</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
-            <a class="mobile-nav-cta" href="contact.html">Book Consultation</a>
+            <a class="mobile-nav-cta" href="https://wa.me/917017000659?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer">Book Consultation</a>
         </div>
     </nav>
 
-    <section class="page-hero">
+    <!-- ── PAGE HERO ── -->
+    <section class="page-hero" aria-label="Services hero">
         <div class="container">
-            <h1>Our Services</h1>
+            <!-- Animated underline title -->
+            <div class="services-title-wrap" id="svcTitleWrap">
+                <h1>Our Services</h1>
+            </div>
             <p>Tailored planning and production for extraordinary celebrations.</p>
         </div>
     </section>
 
     <main>
-        <section>
+
+        <!-- ╔══════════════════════════════════════╗ -->
+        <!-- ║       INTRO + SERVICE CARDS          ║ -->
+        <!-- ╚══════════════════════════════════════╝ -->
+        <section style="padding: 80px 0 20px;">
             <div class="container">
+
+                <!-- Intro paragraph -->
                 <p class="services-intro reveal">Every event we create is built around you — your vision, your story, your guests. From intimate gatherings to grand productions, we bring the same level of passion and precision to every occasion.</p>
-                <div class="cards">
-                    <article class="card reveal reveal-delay-1">
+
+                <!-- 3×2 Premium Service Cards -->
+                <div class="svc-grid">
+
+                    <!-- Card 1 — Wedding Planning -->
+                    <article class="svc-card reveal reveal-delay-1" id="svc-wedding">
+                        <div class="svc-card-glow" aria-hidden="true"></div>
+                        <span class="svc-number">01</span>
+                        <div class="svc-icon">
+                            <!-- Wedding / Mandap SVG icon -->
+                            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                                <path d="M24 8C24 8 12 16 12 26a12 12 0 0024 0C36 16 24 8 24 8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                                <path d="M24 34v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M17 42h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="24" cy="21" r="3" fill="currentColor" opacity=".4"/>
+                            </svg>
+                        </div>
                         <h3>Wedding Planning</h3>
                         <p>Pre-wedding strategy, vendor curation, guest logistics, ceremonies, and reception management — every detail handled with care.</p>
+                        <a href="contact.html" class="svc-card-cta" aria-label="Enquire about Wedding Planning">
+                            Enquire Now
+                            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a>
                     </article>
-                    <article class="card reveal reveal-delay-2">
+
+                    <!-- Card 2 — Destination Wedding -->
+                    <article class="svc-card reveal reveal-delay-2" id="svc-destination">
+                        <div class="svc-card-glow" aria-hidden="true"></div>
+                        <span class="svc-number">02</span>
+                        <div class="svc-icon">
+                            <!-- Location / Globe icon -->
+                            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                                <circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="2"/>
+                                <path d="M24 8C24 8 18 16 18 24s6 16 6 16 6-8 6-16-6-16-6-16z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                                <path d="M8 24h32" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+                                <path d="M10 16h28M10 32h28" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".3"/>
+                            </svg>
+                        </div>
                         <h3>Destination Wedding Setup</h3>
                         <p>Venue sourcing, travel planning, hospitality, local permissions, and complete destination handling for your dream wedding.</p>
+                        <a href="contact.html" class="svc-card-cta" aria-label="Enquire about Destination Weddings">
+                            Enquire Now
+                            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a>
                     </article>
-                    <article class="card reveal reveal-delay-3">
+
+                    <!-- Card 3 — Decor & Styling -->
+                    <article class="svc-card reveal reveal-delay-3" id="svc-decor">
+                        <div class="svc-card-glow" aria-hidden="true"></div>
+                        <span class="svc-number">03</span>
+                        <div class="svc-icon">
+                            <!-- Wand / flower icon -->
+                            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                                <path d="M8 40L28 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                                <path d="M28 20l4-8 4 8-8 4 8 4-4 8-4-8-8 4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                                <circle cx="14" cy="34" r="3" stroke="currentColor" stroke-width="1.8" opacity=".5"/>
+                            </svg>
+                        </div>
                         <h3>Decor &amp; Styling</h3>
                         <p>Floral concepts, stage design, lighting design, entrance styling, table arrangements, and bespoke event branding.</p>
+                        <a href="gallery-decor.html" class="svc-card-cta" aria-label="View Decor Gallery">
+                            View Gallery
+                            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a>
                     </article>
-                    <article class="card reveal reveal-delay-1">
+
+                    <!-- Card 4 — Catering -->
+                    <article class="svc-card reveal reveal-delay-1" id="svc-catering">
+                        <div class="svc-card-glow" aria-hidden="true"></div>
+                        <span class="svc-number">04</span>
+                        <div class="svc-icon">
+                            <!-- Catering / cloche icon -->
+                            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                                <path d="M10 30a14 14 0 0128 0H10z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                                <path d="M8 30h32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M8 36h32" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+                                <path d="M24 16v-4M20 16h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+                            </svg>
+                        </div>
                         <h3>Catering Coordination</h3>
                         <p>Menu planning, tasting sessions, service layouts, live counters, and VIP hospitality control from start to finish.</p>
+                        <a href="contact.html" class="svc-card-cta" aria-label="Enquire about Catering">
+                            Enquire Now
+                            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a>
                     </article>
-                    <article class="card reveal reveal-delay-2">
+
+                    <!-- Card 5 — Artist & Entertainment -->
+                    <article class="svc-card reveal reveal-delay-2" id="svc-artist">
+                        <div class="svc-card-glow" aria-hidden="true"></div>
+                        <span class="svc-number">05</span>
+                        <div class="svc-icon">
+                            <!-- Microphone icon -->
+                            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                                <rect x="18" y="6" width="12" height="22" rx="6" stroke="currentColor" stroke-width="2"/>
+                                <path d="M10 24a14 14 0 0028 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M24 38v6M18 44h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="24" cy="15" r="2" fill="currentColor" opacity=".35"/>
+                            </svg>
+                        </div>
                         <h3>Artist &amp; Entertainment</h3>
                         <p>DJs, singers, celebrity performers, anchors, and full technical stage production support for an unforgettable atmosphere.</p>
+                        <a href="gallery-stage.html" class="svc-card-cta" aria-label="View Stage Gallery">
+                            View Gallery
+                            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a>
                     </article>
-                    <article class="card reveal reveal-delay-3">
+
+                    <!-- Card 6 — Corporate -->
+                    <article class="svc-card reveal reveal-delay-3" id="svc-corporate">
+                        <div class="svc-card-glow" aria-hidden="true"></div>
+                        <span class="svc-number">06</span>
+                        <div class="svc-icon">
+                            <!-- Building / corporate icon -->
+                            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                                <rect x="8" y="14" width="32" height="26" rx="3" stroke="currentColor" stroke-width="2"/>
+                                <path d="M16 14V10a8 8 0 0116 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M18 28h12M18 34h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+                                <circle cx="24" cy="22" r="2.5" stroke="currentColor" stroke-width="1.8" opacity=".6"/>
+                            </svg>
+                        </div>
                         <h3>Corporate Event Management</h3>
                         <p>Conferences, expos, annual meets, launch events, awards ceremonies, and executive retreats executed with precision.</p>
+                        <a href="gallery-corporate.html" class="svc-card-cta" aria-label="View Corporate Gallery">
+                            View Gallery
+                            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a>
                     </article>
+
+                </div><!-- /.svc-grid -->
+            </div><!-- /.container -->
+        </section>
+
+        <!-- ╔══════════════════════════════════════╗ -->
+        <!-- ║     HOW WE WORK — Process Strip      ║ -->
+        <!-- ╚══════════════════════════════════════╝ -->
+        <section class="svc-process-strip" aria-labelledby="process-heading">
+            <div class="container">
+                <!-- Section heading -->
+                <div class="section-head reveal" style="text-align:center; margin-bottom: 52px;">
+                    <p class="eyebrow" style="color:var(--brand-deep);border-color:var(--brand);margin-bottom:12px;">The Mayur Method</p>
+                    <h2 id="process-heading">How We Work</h2>
+                    <p style="margin:0 auto;">A seamless, transparent process from first conversation to final bow.</p>
+                </div>
+                <div class="svc-process-inner">
+                    <div class="svc-step reveal reveal-delay-1">
+                        <div class="svc-step-num">1</div>
+                        <h4>Discovery Call</h4>
+                        <p>We learn your vision, preferences, guest count, and budget to recommend the perfect approach.</p>
+                    </div>
+                    <div class="svc-step reveal reveal-delay-2">
+                        <div class="svc-step-num">2</div>
+                        <h4>Bespoke Proposal</h4>
+                        <p>A detailed plan covering decor theme, vendor short-list, timeline, and itemised budget.</p>
+                    </div>
+                    <div class="svc-step reveal reveal-delay-3">
+                        <div class="svc-step-num">3</div>
+                        <h4>Production & Prep</h4>
+                        <p>We coordinate every vendor, confirm logistics, do dry-runs, and ensure zero day-of surprises.</p>
+                    </div>
+                    <div class="svc-step reveal reveal-delay-4">
+                        <div class="svc-step-num">4</div>
+                        <h4>Your Grand Day</h4>
+                        <p>Sit back and celebrate — our team manages everything on-ground so you can be fully present.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section style="padding-top: 0;">
-            <div class="container" style="text-align: center;">
-                <div class="reveal">
-                    <p style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--muted);margin-bottom:24px;font-style:italic;">Ready to start planning your event?</p>
-                    <a href="contact.html" class="btn btn-primary">Get in Touch</a>
-                    &nbsp;&nbsp;
-                    <a href="packages.html" class="btn btn-outline">View Packages</a>
+        <!-- ╔══════════════════════════════════════╗ -->
+        <!-- ║    PREMIUM CTA SECTION               ║ -->
+        <!-- ╚══════════════════════════════════════╝ -->
+        <section class="svc-cta-section" aria-labelledby="svc-cta-heading">
+            <div class="container">
+
+                <!-- Ornament divider -->
+                <div class="svc-ornament reveal">
+                    <div class="svc-ornament-line"></div>
+                    <span class="svc-ornament-gem" aria-hidden="true">✦</span>
+                    <span class="svc-ornament-gem" aria-hidden="true">✦</span>
+                    <span class="svc-ornament-gem" aria-hidden="true">✦</span>
+                    <div class="svc-ornament-line right"></div>
                 </div>
+
+                <div class="svc-cta-inner reveal">
+                    <p class="svc-cta-kicker">Begin Your Story</p>
+                    <h2 id="svc-cta-heading">Ready to Plan Your Dream Event?</h2>
+                    <p>Share your vision with us — we'll craft an experience your guests will talk about for years.</p>
+                    <div class="svc-cta-btns">
+                        <a href="https://wa.me/917017000659?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20your%20services.%20Please%20share%20more%20details." class="btn btn-primary btn-glow" target="_blank" rel="noopener noreferrer">
+                            Get in Touch
+                        </a>
+                        <a href="packages.html" class="btn btn-outline">
+                            View Packages
+                        </a>
+                    </div>
+                </div>
+
             </div>
         </section>
+
     </main>
 
     <footer class="site-footer">
@@ -112,6 +714,64 @@
     </footer>
 
     <script src="script.js"></script>
+
+    <!-- Services page — card tilt + underline animation -->
+    <script>
+    (function () {
+        'use strict';
+
+        /* ── Animated underline on hero title ── */
+        (function initUnderline() {
+            var wrap = document.getElementById('svcTitleWrap');
+            if (!wrap) return;
+            // Trigger after a short delay so the transition is visible
+            setTimeout(function () { wrap.classList.add('underline-visible'); }, 600);
+        })();
+
+        /* ── 3D Perspective Tilt on Service Cards ── */
+        (function initCardTilt() {
+            // Skip on mobile / touch-only devices
+            if (window.matchMedia('(hover: none)').matches) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            var cards = document.querySelectorAll('.svc-card');
+            var MAX_TILT = 7; // degrees
+
+            cards.forEach(function (card) {
+                card.addEventListener('mousemove', function (e) {
+                    var rect = card.getBoundingClientRect();
+                    var cx = rect.left + rect.width  / 2;
+                    var cy = rect.top  + rect.height / 2;
+                    var dx = (e.clientX - cx) / (rect.width  / 2); // -1 to 1
+                    var dy = (e.clientY - cy) / (rect.height / 2); // -1 to 1
+
+                    var rotX = -dy * MAX_TILT;
+                    var rotY =  dx * MAX_TILT;
+
+                    card.style.transform =
+                        'perspective(800px) rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg) translateY(-10px) scale(1.015)';
+                    card.style.transition = 'box-shadow 0.3s ease, border-color 0.3s ease';
+
+                    // Move the glow with the mouse
+                    var glow = card.querySelector('.svc-card-glow');
+                    if (glow) {
+                        var px = ((e.clientX - rect.left) / rect.width)  * 100;
+                        var py = ((e.clientY - rect.top)  / rect.height) * 100;
+                        glow.style.background =
+                            'radial-gradient(circle at ' + px + '% ' + py + '%, rgba(177,131,47,0.10) 0%, transparent 65%)';
+                    }
+                });
+
+                card.addEventListener('mouseleave', function () {
+                    card.style.transition = 'transform 0.5s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s ease, border-color 0.3s ease';
+                    card.style.transform = '';
+                });
+            });
+        })();
+
+    })();
+    </script>
+
     <script src="https://cdn.jotfor.ms/agent/embedjs/019d43777047766ea4af6876ee64d675ecdc/embed.js" defer></script>
 </body>
 </html>
